@@ -1,0 +1,39 @@
+﻿markets: [US, KR]
+portfolio_size: 12
+rebalance_day: FRI
+risk_mode: neutral
+initial_capital: 100000000
+
+weights:
+  momentum: 0.55
+  trend: 0.20
+  quality: 0.15
+  risk: 0.10
+
+data_source:
+  us:
+    provider: yfinance
+    max_tickers: 300
+  kr:
+    primary: kis
+    fallback: pykrx
+    max_tickers: 300
+    min_traded_value_krw: 2000000000
+
+portfolio:
+  max_single_weight: 0.10
+  min_rebalance_diff: 0.02
+  us_slots: 6
+  kr_slots: 6
+
+costs:
+  transaction_cost: 0.0010
+  slippage: 0.0005
+
+publish:
+  timezone: Asia/Seoul
+  auto_post: false
+
+paths:
+  output_dir: output
+  data_dir: data

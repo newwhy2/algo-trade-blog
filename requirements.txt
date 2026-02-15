@@ -1,0 +1,10 @@
+﻿pandas
+numpy
+requests
+python-dotenv
+yfinance
+PyYAML
+lxml
+pykrx
+pytest
+google-auth-oauthlib

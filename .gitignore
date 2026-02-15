@@ -1,0 +1,21 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Local env
+.env
+client_secret.json
+client_secret_*.json
+auth_url.txt
+
+# Outputs
+output/
+data/*.parquet
+data/*.csv
+data/*.json
+
+# IDE
+.vscode/
+.idea/

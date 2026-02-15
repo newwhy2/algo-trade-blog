@@ -1,0 +1,36 @@
+﻿name: Weekly Rebalance
+
+on:
+  schedule:
+    # UTC 21:30 Friday = KST 06:30 Saturday
+    - cron: '30 21 * * 5'
+  workflow_dispatch:
+
+jobs:
+  weekly-rebalance:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run weekly rebalance
+        env:
+          BLOGGER_AUTO_POST: 'true'
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          KIS_APP_KEY: ${{ secrets.KIS_APP_KEY }}
+          KIS_APP_SECRET: ${{ secrets.KIS_APP_SECRET }}
+          KIS_ACCOUNT_ID: ${{ secrets.KIS_ACCOUNT_ID }}
+        run: python -m src.cli weekly-rebalance
